@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-mood="passage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leave late sleepers</title>
+<meta name="description" content="A demo site for a night train company, built with the ethereal-design skill.">
+<meta name="theme-color" content="#170f12">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,900&family=Inter+Tight:wght@400;500&family=Monsieur+La+Doulaise&display=swap">
+<link rel="stylesheet" href="../skills/ethereal-design/assets/ethereal.css">
+<style>
+  .hero .mid { align-self: end; margin-bottom: clamp(56px, 11vh, 120px); position: relative; width: fit-content; }
+  @media (max-width: 719px) { .hero > [data-from="bottom"] { --reach: 74%; } }
+  .scrawl { position: absolute; right: -.35em; bottom: -.62em; font: 400 clamp(2.4rem, 5vw, 4.4rem)/1 var(--eth-swash); color: var(--eth-hot); transform: rotate(-9deg); }
+  .hero .eth-note { max-width: 40ch; }
+  .find { display: grid; gap: 22px clamp(20px, 3vw, 44px); align-items: end; margin: clamp(28px, 4vw, 52px) 0; }
+  .train { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; }
+  .train .eth-numeral { font-size: var(--eth-size-title); color: var(--eth-text); }
+  .train .way { font-size: var(--eth-size-lead); letter-spacing: -.03em; line-height: 1.15; }
+  .train .eth-btn { grid-column: 2; grid-row: 1 / span 3; }
+  .beds { display: grid; gap: clamp(36px, 5vw, 72px); margin-top: clamp(32px, 5vw, 64px); }
+  .beds li { display: grid; gap: 10px; align-content: start; }
+  .beds svg { width: 100%; height: auto; display: block; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; padding-block: 28px; }
+  @media (min-width: 860px) {
+    .find { grid-template-columns: 1fr 1fr 1fr auto; }
+    .train { grid-template-columns: 3fr 5fr 3fr auto; }
+    .train .eth-btn { grid-column: auto; grid-row: auto; }
+    .beds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body class="eth">
+<header class="eth-poster hero" data-drain>
+  <div class="eth-scene" data-ethereal="passage" data-focus="0.6 0.36" data-focus-narrow="0.62 0.36" aria-hidden="true"></div>
+  <div class="eth-shade" data-from="left"></div>
+  <div class="eth-shade" data-from="top"></div>
+  <div class="eth-shade" data-from="bottom"></div>
+  <nav class="eth-pins eth-micro" aria-label="Main">
+    <a class="eth-link" href="#tonight">tonight</a>
+    <a class="eth-link" href="#beds">where you sleep</a>
+  </nav>
+  <div class="mid">
+    <h1 class="eth-loud"><span class="eth-develop" style="display:block">Leave</span><span class="eth-develop" style="display:block;--i:2">late</span></h1>
+    <span class="scrawl eth-develop" style="--i:7" aria-hidden="true">good night</span>
+  </div>
+  <div class="eth-pins" data-at="bottom">
+    <p class="eth-note">Have dinner first. Say goodbye properly. Then get on, lie down, and let six hundred kilometres happen without you.</p>
+    <a class="eth-btn" href="#tonight">See tonight’s trains</a>
+  </div>
+</header>
+
+<main>
+  <section class="eth-ground" id="tonight">
+    <h2 class="eth-title">Still time tonight</h2>
+    <form class="find" id="find">
+      <label class="eth-input"><span>From</span><select id="from"></select></label>
+      <label class="eth-input"><span>To</span><select id="to"></select></label>
+      <label class="eth-input"><span>Leaving on</span><input id="day" type="date" required></label>
+      <button class="eth-btn">Find a train</button>
+    </form>
+    <p id="said" aria-live="polite" style="margin-bottom:18px"></p>
+    <ul class="eth-rows" id="trains"></ul>
+  </section>
+
+  <section class="eth-ground" id="beds" data-tone="deep">
+    <h2 class="eth-title">Where you sleep</h2>
+    <ul class="beds">
+      <li><svg viewBox="0 0 300 130" aria-hidden="true"><path d="M8 122h284M8 8h284" stroke="#bdb7ba"/><path d="M40 122V84q0-8 8-8h38l22-52q3-7 10-5l10 4q6 3 4 9L112 86v36z" fill="#85858f"/><path d="M170 122V84q0-8 8-8h38l22-52q3-7 10-5l10 4q6 3 4 9L242 86v36z" fill="#ff5316"/></svg><h3 class="eth-lead">Seat</h3><p class="eth-quiet">Leans back most of the way. Blanket on the armrest, lights down at eleven.</p><p>from €29</p></li>
+      <li><svg viewBox="0 0 300 130" aria-hidden="true"><path d="M8 122h284M8 8h284" stroke="#bdb7ba"/><path d="M30 104h240v10H30zM30 28h240v10H30z" fill="#85858f"/><path d="M30 66h240v10H30z" fill="#ff5316"/><path d="M40 66q4-14 26-14t26 14z" fill="#f3f1f1"/><path d="M96 66q40-20 90-14t80 14z" fill="#ff5316"/><path d="M30 20v96M270 20v96" stroke="#bdb7ba" stroke-width="3"/></svg><h3 class="eth-lead">Couchette</h3><p class="eth-quiet">Six to a cabin, three high. The middle one is best. Sheets are in the bag.</p><p>from €59</p></li>
+      <li><svg viewBox="0 0 300 130" aria-hidden="true"><path d="M8 122h284M8 8h284" stroke="#bdb7ba"/><path d="M196 20h74v50h-74z" fill="#dfe2e4"/><path d="M196 54q36-14 74 2v14h-74z" fill="#3d3a3f"/><path d="M30 92h240v16H30z" fill="#85858f"/><path d="M40 92q4-18 30-18t30 18z" fill="#f3f1f1"/><path d="M102 92q46-28 100-18t66 18z" fill="#ff5316"/></svg><h3 class="eth-lead">Own cabin</h3><p class="eth-quiet">A real bed, a window at pillow height, and a door that locks.</p><p>from €139</p></li>
+    </ul>
+  </section>
+</main>
+<footer class="eth-ground foot eth-micro eth-quiet">
+  <p>A made-up railway with sample times and prices, to show the ethereal-design skill at work.</p>
+  <a class="eth-link" href="index.html">All four moods</a>
+</footer>
+
+<script src="../skills/ethereal-design/assets/ethereal.js"></script>
+<script>
+{
+  // Sample timetable: minutes after midnight, hours on board.
+  const RUNS = [
+    ['Hamburg', 'Vienna', 1274, 11.5, 14], ['Hamburg', 'Vienna', 1345, 12.2, 41], ['Hamburg', 'Zurich', 1329, 10.9, 6],
+    ['Vienna', 'Hamburg', 1262, 11.7, 22], ['Vienna', 'Venice', 1287, 10.4, 9], ['Vienna', 'Zurich', 1390, 9.8, 0],
+    ['Zurich', 'Hamburg', 1319, 11.1, 17], ['Zurich', 'Vienna', 1300, 10.2, 33], ['Venice', 'Vienna', 1266, 10.9, 3], ['Venice', 'Hamburg', 1215, 14.6, 12]
+  ];
+  const $ = id => document.getElementById(id);
+  const cities = [...new Set(RUNS.map(r => r[0]))].sort();
+  const pad = n => String(n).padStart(2, '0'), clock = m => pad(Math.floor(m / 60) % 24) + '.' + pad(Math.round(m % 60) % 60);
+  for (const id of ['from', 'to']) $(id).innerHTML = cities.map(c => `<option>${c}</option>`).join('');
+  $('from').value = 'Hamburg'; $('to').value = 'Vienna';
+  const d = new Date(); $('day').value = $('day').min = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+
+  function find() {
+    const a = $('from').value, b = $('to').value;
+    const hits = RUNS.filter(r => r[0] === a && r[1] === b);
+    $('said').textContent = a === b ? 'You are already there. Pick somewhere else.'
+      : hits.length ? '' : `No direct sleeper from ${a} to ${b}. Try ${[...new Set(RUNS.filter(r => r[0] === a).map(r => r[1]))].join(' or ')}.`;
+    $('trains').innerHTML = hits.map(r => `<li class="train"><p class="eth-numeral">${clock(r[2])}</p><p class="way">${r[0]} to ${r[1]}</p><p class="eth-quiet">Wake up at ${clock(r[2] + r[3] * 60)}<br>${r[4] ? r[4] + ' beds left' : 'Full, seats only'}</p><button type="button" class="eth-btn" data-kind="line" aria-label="Choose the ${clock(r[2])} to ${r[1]}">Choose</button></li>`).join('');
+  }
+  $('find').onsubmit = e => { e.preventDefault(); find(); };
+  $('from').onchange = $('to').onchange = find;
+  $('trains').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $('trains').querySelectorAll('button').forEach(x => { const me = x === b; x.dataset.kind = me ? 'hot' : 'line'; x.textContent = me ? 'Chosen' : 'Choose'; });
+  };
+  find();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "ethereal-skill",
+  "description": "The ethereal-design skill for websites and apps.",
+  "owner": { "name": "Ethdia27", "url": "https://github.com/Ethdia27" },
+  "plugins": [
+    {
+      "name": "ethereal",
+      "source": "./",
+      "description": "Design and build ethereal, cinematic websites and app interfaces that look like long-exposure film posters.",
+      "category": "design"
+    }
+  ]
+}

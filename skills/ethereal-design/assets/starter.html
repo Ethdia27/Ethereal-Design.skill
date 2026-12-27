@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Starter for ethereal-design. Change data-mood, data-ethereal and the font link together (references/moods.md, typography.md). -->
+<html lang="en" data-mood="stillness">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page title</title>
+<meta name="description" content="One sentence about the page.">
+<meta name="theme-color" content="#16384a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Libre+Caslon+Display&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="ethereal.css">
+</head>
+<body class="eth">
+
+<header class="eth-poster" data-drain>
+  <!-- What is moving, what is still? Subject to one side, a separate crop for phones. -->
+  <div class="eth-scene" data-ethereal="crowd" data-focus="0.7 0.5" data-focus-narrow="0.52 0.42" aria-hidden="true"></div>
+  <div class="eth-shade" data-from="bottom"></div>
+  <div class="eth-shade" data-from="top"></div>
+
+  <nav class="eth-pins eth-micro" aria-label="Main">
+    <a class="eth-link" href="#one">first place</a>
+    <a class="eth-link" href="#two">second place</a>
+  </nav>
+
+  <div style="align-self:end">
+    <h1 class="eth-loud" aria-label="Title"><span class="eth-develop" style="display:block" aria-hidden="true"><b class="eth-swash">T</b>itle</span></h1>
+    <p class="eth-lead eth-develop" style="--i:3;max-width:26ch;margin:14px 0 28px">One concrete sentence about what this is.</p>
+  </div>
+
+  <div class="eth-pins" data-at="bottom">
+    <p class="eth-note">A fact that helps someone decide: a place, a date, a price.</p>
+    <a class="eth-btn" href="#one">What happens next</a>
+  </div>
+</header>
+
+<main>
+  <section class="eth-ground" id="one">
+    <h2 class="eth-title">Still water</h2>
+    <ul class="eth-rows" style="margin-top:32px">
+      <li><h3 class="eth-lead">Name of a thing</h3><p class="eth-quiet">One line of detail.</p></li>
+      <li><h3 class="eth-lead">Name of another</h3><p class="eth-quiet">One line of detail.</p></li>
+    </ul>
+  </section>
+  <section class="eth-ground" id="two" data-tone="deep">
+    <h2 class="eth-title">A deeper tone</h2>
+  </section>
+</main>
+
+<script src="ethereal.js"></script>
+</body>
+</html>
