@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-mood="apparition">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Almost asleep</title>
+<meta name="description" content="A demo site for a one-night event about the minutes before sleep, built with the ethereal-design skill.">
+<meta name="theme-color" content="#43909a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="../skills/ethereal-design/assets/ethereal.css">
+<style>
+  .hero { grid-template-rows: auto auto 1fr auto; row-gap: clamp(22px, 5vh, 60px); }
+  h1 { position: relative; width: fit-content; }
+  h1 span { display: block; }
+  h1 .second { margin: .02em 0 0 .36em; white-space: nowrap; }
+  h1 .eth-swash { font-size: 1.62em; margin: 0 .02em 0 -.02em; }
+  .hero > [data-from="top"] { --reach: 48%; --dark: 50%; }
+  @media (max-width: 719px) { .hero > [data-from="top"] { --reach: 72%; --dark: 70%; } }
+  .under { margin-top: 1.4rem; display: grid; gap: 20px; max-width: 25ch; }
+  .hero .eth-note { align-self: end; max-width: 44ch; }
+  .talks li { display: grid; grid-template-columns: 6.5ch minmax(0, 1fr); gap: 4px 24px; align-items: baseline; }
+  .talks .eth-numeral { font-size: var(--eth-size-lead); letter-spacing: -.04em; }
+  .talks p { grid-column: 2; }
+  .split { display: grid; gap: clamp(32px, 6vw, 96px); }
+  .odds { display: grid; gap: 26px; }
+  .odds li { display: grid; gap: 6px; }
+  .odds .eth-numeral { font-size: clamp(3.5rem, 8vw, 7rem); }
+  .odds i { display: block; height: 2px; background: var(--eth-ink); width: calc(var(--v) * 1%); }
+  .odds li:first-child i { background: var(--eth-hot); height: 10px; }
+  .come { min-height: 82svh; }
+  .come .eth-title { max-width: 11ch; }
+  form { display: grid; gap: 22px; margin-top: 26px; }
+  .foot { display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; padding-block: 28px; }
+  @media (min-width: 860px) {
+    .split { grid-template-columns: 5fr 7fr; }
+    .talks li { grid-template-columns: 6.5ch minmax(0, 5fr) minmax(0, 6fr); }
+    .talks p { grid-column: auto; }
+  }
+</style>
+</head>
+<body class="eth">
+<header class="eth-poster hero" data-drain>
+  <div class="eth-scene" data-ethereal="apparition" data-focus="0.76 0.52" data-focus-narrow="0.62 0.74" data-scale="1.12" aria-hidden="true"></div>
+  <div class="eth-shade" data-from="left"></div>
+  <div class="eth-shade" data-from="bottom"></div>
+  <div class="eth-shade" data-from="top"></div>
+  <nav class="eth-pins eth-micro" aria-label="Main">
+    <a class="eth-link" href="#programme">programme</a>
+    <a class="eth-link" href="#why">why those minutes</a>
+    <a class="eth-link" href="#come">come</a>
+  </nav>
+  <h1 class="eth-loud" aria-label="Almost asleep">
+    <span class="eth-develop" aria-hidden="true">almost</span>
+    <span class="second eth-develop" style="--i:2" aria-hidden="true"><b class="eth-swash">A</b>sleep</span>
+  </h1>
+  <div class="under eth-develop" style="--i:5">
+    <p class="eth-lead">An evening about the few minutes before you go under</p>
+  </div>
+  <div class="eth-pins" data-at="bottom">
+    <p class="eth-note">You are lying in the dark. A sentence starts to go wrong halfway through, a staircase appears, and you drop off the last step. Six people who study that moment will try to describe it.</p>
+    <p class="eth-numeral"><time datetime="2027-03-14">14.03</time></p>
+  </div>
+</header>
+
+<main>
+  <section class="eth-ground split" id="programme">
+    <h2 class="eth-title">Doors at seven, lights out by eleven</h2>
+    <ol class="talks eth-rows">
+      <li><time class="eth-numeral">19.00</time><h3 class="eth-lead">Doors, tea, shoes off</h3><p class="eth-quiet">Chairs at the back, mattresses at the front.</p></li>
+      <li><time class="eth-numeral">19.45</time><h3 class="eth-lead">Falling, literally</h3><p class="eth-quiet">Why your leg kicks just as you let go.</p></li>
+      <li><time class="eth-numeral">20.30</time><h3 class="eth-lead">The sentence that went wrong</h3><p class="eth-quiet">A linguist reads from two years of bedside notes.</p></li>
+      <li><time class="eth-numeral">21.30</time><h3 class="eth-lead">Faces in the dark</h3><p class="eth-quiet">Short films made from drawings done half awake.</p></li>
+      <li><time class="eth-numeral">22.15</time><h3 class="eth-lead">Forty minutes of nothing</h3><p class="eth-quiet">Low sound, no light. Most people drift. Nobody will wake you.</p></li>
+    </ol>
+  </section>
+
+  <section class="eth-ground split" id="why" data-tone="deep">
+    <div style="display:grid;gap:24px;align-content:start">
+      <h2 class="eth-title">Fifteen seconds is enough</h2>
+      <p class="eth-note">In 2021 researchers in Paris gave people a number puzzle with a hidden shortcut, then let them rest in the dark for twenty minutes. Those who touched the first stage of sleep, even briefly, were far more likely to see the shortcut afterwards. Those who went deeper lost the advantage.</p>
+      <p class="eth-micro eth-quiet">Lacaux et al., “Sleep onset is a creative sweet spot”, Science Advances, 2021.</p>
+    </div>
+    <ul class="odds" aria-label="Share of people who found the hidden rule">
+      <li><span class="eth-numeral">83%</span><i style="--v:83"></i><span>found it after at least 15 seconds in the first stage of sleep</span></li>
+      <li><span class="eth-numeral">30%</span><i style="--v:30"></i><span>found it after staying awake</span></li>
+      <li><span class="eth-numeral">14%</span><i style="--v:14"></i><span>found it after going into deeper sleep</span></li>
+    </ul>
+  </section>
+
+  <section class="eth-poster come" id="come">
+    <div class="eth-scene" data-ethereal="apparition" data-focus="0.8 0.7" data-focus-narrow="0.7 0.75" data-scale="2.1" data-time="90" aria-hidden="true"></div>
+    <div class="eth-shade" data-from="top" style="--reach:58%;--dark:72%"></div>
+  <div class="eth-shade" data-from="bottom"></div>
+    <h2 class="eth-title">There are ninety places to lie down</h2>
+    <span></span>
+    <div class="eth-pins" data-at="bottom">
+      <p class="eth-lead">The Old Observatory<br>Hill Street, upper door</p>
+      <button class="eth-btn" id="open" type="button">Keep me a mattress</button>
+    </div>
+  </section>
+</main>
+
+<footer class="eth-ground foot eth-micro eth-quiet">
+  <p>A made-up event, to show the ethereal-design skill at work. The study is real.</p>
+  <a class="eth-link" href="index.html">All four moods</a>
+</footer>
+
+<dialog class="eth-sheet" id="sheet" aria-labelledby="sheet-t">
+  <h2 class="eth-title" id="sheet-t">Keep me a mattress</h2>
+  <form method="dialog" id="form">
+    <label class="eth-input"><span>Name</span><input id="name" name="name" autocomplete="name" required></label>
+    <fieldset class="eth-pick" aria-label="Where you want to be">
+      <label><input type="radio" name="spot" value="mattress" checked>On a mattress</label>
+      <label><input type="radio" name="spot" value="chair">On a chair</label>
+    </fieldset>
+    <div class="eth-pins"><button class="eth-btn" data-kind="hot">Hold the place</button><button class="eth-btn" data-kind="line" type="button" id="close">Not tonight</button></div>
+  </form>
+</dialog>
+
+<script src="../skills/ethereal-design/assets/ethereal.js"></script>
+<script>
+{
+  const sheet = document.getElementById('sheet'), open = document.getElementById('open');
+  const scenes = document.querySelectorAll('[data-ethereal]');
+  const hush = v => scenes.forEach(s => s.ethereal.still(v));
+  open.onclick = () => { sheet.showModal(); hush(1); };
+  document.getElementById('close').onclick = () => sheet.close();
+  document.getElementById('form').onsubmit = e => {
+    const d = new FormData(e.target);
+    open.textContent = `A ${d.get('spot')} for ${d.get('name')} (demo)`;
+  };
+  sheet.onclose = () => hush(0);
+}
+</script>
+</body>
+</html>

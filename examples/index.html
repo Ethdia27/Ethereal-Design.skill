@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-mood="stillness">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ethereal design moods</title>
+<meta name="description" content="Four demo pages built with the ethereal-design skill: an event site, a timer app, a radio and a night train company.">
+<meta name="theme-color" content="#0c161b">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="../skills/ethereal-design/assets/ethereal.css">
+<style>
+  /* Four prints on a wall. The one you look at takes the room. */
+  .wall { display: flex; min-height: 100svh; gap: 6px; }
+  .wall a { position: relative; flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--eth-edge); overflow: hidden; text-decoration: none; transition: flex-grow 1.1s var(--eth-drift); }
+  .wall a:hover, .wall a:focus-visible { flex-grow: 1.9; }
+  .wall a:focus-visible { outline-offset: -6px; }
+  .wall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--x, 50%) 50%; }
+  .wall .eth-shade { --reach: 46%; }
+  .wall span { position: relative; }
+  .wall h2 { font-size: var(--eth-size-lead); letter-spacing: -.035em; line-height: 1.15; }
+  h1 { position: absolute; z-index: 1; top: var(--eth-edge); left: var(--eth-edge); pointer-events: none; }
+  @media (max-width: 719px) { .wall { flex-direction: column; } .wall a, .wall a:hover { flex: 0 0 46svh; } }
+</style>
+</head>
+<body class="eth">
+<h1 class="eth-micro">Ethereal design, four moods</h1>
+<main class="wall">
+  <a href="apparition.html" data-mood="apparition"><img src="stills/apparition.jpg" alt="" style="--x:62%"><i class="eth-shade" data-from="top"></i><i class="eth-shade" data-from="bottom"></i><span><h2>Apparition</h2><p class="eth-micro">An evening about falling asleep</p></span></a>
+  <a href="stillness.html" data-mood="stillness"><img src="stills/stillness.jpg" alt=""><i class="eth-shade" data-from="bottom"></i><span><h2>Stillness</h2><p class="eth-micro">A timer for crowded places</p></span></a>
+  <a href="ember.html" data-mood="ember"><img src="stills/ember.jpg" alt=""><i class="eth-shade" data-from="bottom"></i><span><h2>Ember</h2><p class="eth-micro">Radio for after midnight</p></span></a>
+  <a href="passage.html" data-mood="passage"><img src="stills/passage.jpg" alt="" style="--x:70%"><i class="eth-shade" data-from="bottom"></i><span><h2>Passage</h2><p class="eth-micro">A night train company</p></span></a>
+</main>
+</body>
+</html>

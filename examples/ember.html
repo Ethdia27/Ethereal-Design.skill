@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-mood="ember">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Afterglow radio</title>
+<meta name="description" content="A demo web app: generative radio for driving after midnight, built with the ethereal-design skill.">
+<meta name="theme-color" content="#12140b">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
+<link rel="stylesheet" href="../skills/ethereal-design/assets/ethereal.css">
+<style>
+  main { min-height: max(100svh, 640px); }
+  .now { align-self: start; padding-top: clamp(18px, 6vh, 70px); max-width: 720px; display: grid; gap: 14px; align-content: start; }
+  .now p { max-width: 15ch; }
+  .dash { display: grid; gap: 22px clamp(28px, 6vw, 100px); align-items: end; }
+  .dial { display: grid; }
+  .dial button {
+    display: grid; grid-template-columns: 5.6ch minmax(0, 1fr); gap: 16px; align-items: baseline; text-align: left; min-height: 48px; padding: 10px 0;
+    border: 0; border-top: 1px solid var(--eth-hair); background: none; color: var(--eth-quiet); font: inherit; letter-spacing: inherit; cursor: pointer; transition: color .4s;
+  }
+  .dial button:hover, .dial [aria-pressed="true"] { color: var(--eth-ink); }
+  .dial b { font: italic 400 1.45rem/1 var(--eth-display); letter-spacing: -.03em; }
+  .dial span { font-variant-numeric: tabular-nums; }
+  .dial [aria-pressed="true"] { border-top-color: var(--eth-hot); box-shadow: inset 0 2px 0 var(--eth-hot); }
+  .play { display: flex; align-items: center; gap: 22px; }
+  .play .eth-btn { width: 132px; }
+  input[type="range"] { appearance: none; flex: 1; max-width: 220px; height: 44px; margin: 0; background: linear-gradient(var(--eth-text), var(--eth-text)) center / 100% 1px no-repeat; cursor: pointer; }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 3px; height: 24px; background: var(--eth-hot); box-shadow: 0 0 0 1px var(--eth-hot); }
+  input[type="range"]::-moz-range-thumb { width: 4px; height: 24px; border: 0; border-radius: 0; background: var(--eth-hot); }
+  @media (min-width: 860px) { .now p { max-width: 34ch; } .dash { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+</style>
+</head>
+<body class="eth">
+<main class="eth-poster">
+  <div class="eth-scene" id="scene" data-ethereal="trails" data-focus="0.6 0.53" data-focus-narrow="0.54 0.5" aria-hidden="true"></div>
+  <div class="eth-shade" data-from="bottom"></div>
+  <div class="eth-shade" data-from="top"></div>
+  <header class="eth-pins eth-micro">
+    <h1 class="eth-micro" style="font-weight:400">Afterglow radio</h1>
+    <p>It is <time id="clock">00:00</time> where you are</p>
+  </header>
+  <section class="now" aria-live="polite">
+    <h2 class="eth-loud" id="name">Ring road</h2>
+    <p class="eth-lead" id="about"></p>
+  </section>
+  <section class="dash">
+    <div class="play">
+      <button class="eth-btn" data-kind="hot" id="play" type="button">Drive</button>
+      <input type="range" id="vol" min="0" max="100" value="60" aria-label="Volume">
+    </div>
+    <div class="dial" id="dial" role="group" aria-label="Stations"></div>
+  </section>
+</main>
+<p class="eth-micro eth-quiet" style="padding:14px var(--eth-edge)">A demo. The sound is made in your browser while you listen. <a class="eth-link" href="index.html">All four moods</a></p>
+
+<script src="../skills/ethereal-design/assets/ethereal.js"></script>
+<script>
+{
+  const STATIONS = [
+    { f: '88.4', name: 'Ring road', about: 'Low hum, wet tyres, nobody in the next lane.', notes: [55, 82.4, 110, 164.8], cut: 420 },
+    { f: '93.1', name: 'Storm coming', about: 'Two notes that never quite agree.', notes: [49, 73.4, 77.8, 146.8], cut: 620 },
+    { f: '99.7', name: 'Petrol light', about: 'Something warm on in the corner of your eye.', notes: [65.4, 98, 130.8, 196], cut: 520 },
+    { f: '104.2', name: 'Nearly home', about: 'For the last four streets, taken slowly.', notes: [58.3, 87.3, 116.5, 174.6], cut: 340 }
+  ];
+  const $ = id => document.getElementById(id);
+  const scene = $('scene').ethereal;
+  let on = 0, playing = false, ctx, master, voices = [];
+
+  $('dial').innerHTML = STATIONS.map((s, i) => `<button type="button" data-i="${i}"><span>${s.f}</span><b>${s.name}</b></button>`).join('');
+
+  function hush(list) { list.forEach(v => { v.g.gain.setTargetAtTime(0, ctx.currentTime, .5); v.o.stop(ctx.currentTime + 3); v.l.stop(ctx.currentTime + 3); }); }
+  function tune() {
+    hush(voices);
+    const s = STATIONS[on];
+    voices = s.notes.map((n, i) => {
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(), l = ctx.createOscillator(), d = ctx.createGain();
+      o.type = i % 2 ? 'triangle' : 'sawtooth'; o.frequency.value = n; o.detune.value = i * 4 - 6;
+      f.type = 'lowpass'; f.frequency.value = s.cut; l.frequency.value = .05 + i * .037; d.gain.value = s.cut * .5;
+      l.connect(d).connect(f.frequency); g.gain.value = 0; g.gain.setTargetAtTime(.14 / (1 + i * .6), ctx.currentTime, 1.4);
+      o.connect(f).connect(g).connect(master); o.start(); l.start();
+      return { o, g, l };
+    });
+  }
+  function show() {
+    $('name').textContent = STATIONS[on].name; $('about').textContent = STATIONS[on].about;
+    $('dial').querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === on));
+    $('play').textContent = playing ? 'Pull over' : 'Drive';
+    scene.still(playing ? 0 : 1); // parked cars leave no trails
+  }
+  $('play').onclick = () => {
+    if (!ctx) { ctx = new AudioContext(); master = ctx.createGain(); master.gain.value = $('vol').value / 100; master.connect(ctx.destination); }
+    ctx.resume(); playing = !playing;
+    if (playing) tune(); else { hush(voices); voices = []; }
+    show();
+  };
+  $('dial').onclick = e => { const b = e.target.closest('button'); if (!b) return; on = +b.dataset.i; if (playing) tune(); show(); };
+  $('vol').oninput = e => master && master.gain.setTargetAtTime(e.target.value / 100, ctx.currentTime, .05);
+  const time = () => $('clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  time(); setInterval(time, 5000); show();
+}
+</script>
+</body>
+</html>

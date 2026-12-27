@@ -1,0 +1,278 @@
+/* ethereal.css: tokens and parts for the ethereal-design skill. MIT.
+   Set the mood once, on <html> or on any section:  data-mood="apparition | stillness | ember | passage"
+   Every value below is a custom property, so a fifth mood is one more block like the four here. */
+
+/* ---------- moods ---------- */
+:root,
+[data-mood="stillness"] {
+  color-scheme: dark;
+  --eth-void: #0c161b;   /* darkest tone. Tinted, never #000 */
+  --eth-deep: #16384a;   /* shadow side of the hue field */
+  --eth-field: #2d76a3;  /* the hue that owns the screen */
+  --eth-light: #8fd0ee;  /* where the light comes from */
+  --eth-hot: #e8452c;    /* the one warm thing. About 4% of the pixels */
+  --eth-ink: #f0eeb8;    /* display type. Taken from the light, not #fff */
+  --eth-text: #eaf4f7;   /* reading text */
+  --eth-quiet: #a9c6d2;  /* secondary text, still 4.5:1 on --eth-void */
+  --eth-on-hot: #0c0f10; /* text on a --eth-hot fill */
+  --eth-display: "Libre Caslon Display", "Bodoni 72", Didot, "Times New Roman", serif;
+  --eth-swash: "Pinyon Script", "Snell Roundhand", cursive;
+  --eth-display-weight: 400;
+  --eth-display-width: 100%;
+  --eth-display-track: -.045em;
+  --eth-display-lead: .92;
+}
+[data-mood="apparition"] {
+  color-scheme: dark;
+  --eth-void: #23281f;
+  --eth-deep: #26575b;
+  --eth-field: #43909a;
+  --eth-light: #84a5a4;
+  --eth-hot: #f0431a;
+  --eth-ink: #dcf2b6;
+  --eth-text: #f1f8e2;
+  --eth-quiet: #c4d6bd;
+  --eth-on-hot: #160a05;
+  --eth-display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --eth-swash: "Ballet", "Snell Roundhand", cursive;
+  --eth-display-weight: 400;
+  --eth-display-width: 100%;
+  --eth-display-track: -.065em;
+  --eth-display-lead: .86;
+}
+[data-mood="ember"] {
+  color-scheme: dark;
+  --eth-void: #12140b;
+  --eth-deep: #3a1a12;
+  --eth-field: #9a2b1d;
+  --eth-light: #ffdf9c;
+  --eth-hot: #e8451f;
+  --eth-ink: #ffffff;
+  --eth-text: #f8ece0;
+  --eth-quiet: #c9b3a0;
+  --eth-on-hot: #160603;
+  --eth-display: "Newsreader", "Times New Roman", Times, serif;
+  --eth-swash: var(--eth-display);
+  --eth-display-weight: 400;
+  --eth-display-width: 100%;
+  --eth-display-track: -.045em;
+  --eth-display-lead: .95;
+}
+[data-mood="passage"] {
+  color-scheme: dark;
+  --eth-void: #170f12;
+  --eth-deep: #3d3a3f;
+  --eth-field: #85858f;
+  --eth-light: #dfe2e4;
+  --eth-hot: #ff5316;
+  --eth-ink: #ff5316;
+  --eth-text: #f3f1f1;
+  --eth-quiet: #bdb7ba;
+  --eth-on-hot: #170a05;
+  --eth-display: "Anybody", "Archivo", "Arial Black", sans-serif;
+  --eth-swash: "Monsieur La Doulaise", "Snell Roundhand", cursive;
+  --eth-display-weight: 900;
+  --eth-display-width: 150%;
+  --eth-display-track: -.01em;
+  --eth-display-lead: 1.02;
+}
+
+/* ---------- shared scale ---------- */
+:root {
+  --eth-quiet-face: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --eth-edge: clamp(18px, 2.6vw, 40px);              /* the margin everything pins to */
+  --eth-size-micro: .8125rem;                        /* 13px. The floor */
+  --eth-size-body: clamp(1rem, .96rem + .2vw, 1.125rem);
+  --eth-size-lead: clamp(1.25rem, 1.05rem + .9vw, 1.75rem);
+  --eth-size-title: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  --eth-size-loud: clamp(4rem, 1.5rem + 13vw, 12rem);
+  --eth-drift: cubic-bezier(.16, .84, .3, 1);        /* arrives, then keeps settling */
+}
+/* Derived from the mood, so it is re-derived wherever a mood or tone is set. */
+:root, [data-mood], [data-tone] { --eth-hair: color-mix(in srgb, var(--eth-text) 28%, transparent); }
+
+/* ---------- ground ---------- */
+.eth {
+  margin: 0;
+  background: var(--eth-void);
+  color: var(--eth-text);
+  font: 400 var(--eth-size-body)/1.5 var(--eth-quiet-face);
+  letter-spacing: -.012em;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+.eth *, .eth *::before, .eth *::after { box-sizing: border-box; min-width: 0; }
+.eth :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+:where(.eth) :where(h1, h2, h3, h4) { font-weight: 400; }
+.eth :where(ul, ol) { padding: 0; list-style: none; }
+.eth ::selection { background: var(--eth-hot); color: var(--eth-on-hot); }
+
+/* The picture. ethereal.js draws a canvas in here; the gradient is what shows without WebGL. */
+.eth-scene {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(60% 46% at 74% 16%, var(--eth-light), transparent 70%),
+    linear-gradient(168deg, var(--eth-field), var(--eth-deep) 58%, var(--eth-void));
+}
+.eth-scene > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-mood="ember"] .eth-scene, .eth-scene[data-mood="ember"] {
+  background:
+    radial-gradient(12% 60% at 62% 18%, var(--eth-hot), transparent 72%),
+    linear-gradient(180deg, var(--eth-void) 30%, var(--eth-deep));
+}
+
+/* A shade is a gradient of the void tone, laid under text at an edge.
+   It keeps words legible without putting them in a box.
+   --reach: how far it runs into the picture.  --dark: how strong it is at the edge. */
+.eth-shade {
+  --tone: color-mix(in srgb, var(--eth-void) var(--dark), transparent);
+  --half: color-mix(in srgb, var(--tone) 62%, transparent);
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(var(--way), var(--tone), var(--half) calc(var(--reach) * .5), transparent var(--reach));
+}
+.eth-shade[data-from="bottom"] { --way: to top; --dark: 88%; --reach: 56%; }
+.eth-shade[data-from="top"] { --way: to bottom; --dark: 55%; --reach: 24%; }
+.eth-shade[data-from="left"] { --way: to right; --dark: 60%; --reach: 62%; }
+/* On a phone the text runs the full width, so a side shade would only dull the picture. */
+@media (max-width: 719px) { .eth-shade[data-from="left"] { display: none; } }
+
+/* ---------- the poster: a full-bleed frame whose text is pinned to its edges ---------- */
+.eth-poster {
+  position: relative; isolation: isolate; overflow: clip;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-rows: auto 1fr auto;
+  padding:
+    max(var(--eth-edge), env(safe-area-inset-top)) max(var(--eth-edge), env(safe-area-inset-right))
+    max(var(--eth-edge), env(safe-area-inset-bottom)) max(var(--eth-edge), env(safe-area-inset-left));
+}
+.eth-poster > .eth-scene, .eth-poster > .eth-shade { z-index: -1; }
+.eth-pins { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px 28px; }
+.eth-pins[data-at="bottom"] { align-items: flex-end; }
+
+/* ---------- voices ---------- */
+/* Loud: one per view. */
+.eth-loud {
+  font-family: var(--eth-display); font-weight: var(--eth-display-weight); font-stretch: var(--eth-display-width);
+  font-size: var(--eth-size-loud); letter-spacing: var(--eth-display-track); line-height: var(--eth-display-lead);
+  color: var(--eth-ink); font-optical-sizing: auto; text-wrap: balance;
+}
+[data-mood="ember"] .eth-loud, [data-mood="ember"] .eth-title { font-style: italic; }
+[data-mood="passage"] .eth-loud { text-transform: uppercase; font-size: calc(var(--eth-size-loud) * .74); }
+[data-mood="stillness"] .eth-loud { text-transform: uppercase; }
+.eth-title {
+  font-family: var(--eth-display); font-weight: var(--eth-display-weight); font-stretch: var(--eth-display-width);
+  font-size: var(--eth-size-title); letter-spacing: var(--eth-display-track); line-height: 1.02;
+  color: var(--eth-ink); text-wrap: balance;
+}
+[data-mood="passage"] .eth-title { font-size: calc(var(--eth-size-title) * .66); line-height: 1.08; text-transform: uppercase; }
+/* One or two capitals in a script, inside a word set in the display face.
+   Keep the word whole for screen readers: aria-label on the heading, aria-hidden on the pieces. */
+.eth-swash {
+  font-family: var(--eth-swash); font-weight: 400; font-style: normal; font-stretch: 100%;
+  font-size: 1.32em; line-height: 0; letter-spacing: 0; text-transform: none;
+}
+/* Quiet: everything else. */
+.eth-lead { font-size: var(--eth-size-lead); line-height: 1.22; letter-spacing: -.03em; text-wrap: pretty; }
+.eth-micro { font-size: var(--eth-size-micro); line-height: 1.32; letter-spacing: -.012em; }
+.eth-quiet { color: var(--eth-quiet); }
+.eth-numeral { font: 400 var(--eth-size-title)/.86 var(--eth-quiet-face); letter-spacing: -.065em; font-variant-numeric: tabular-nums; color: var(--eth-ink); }
+.eth-note { max-width: 62ch; font-size: max(var(--eth-size-micro), .9375rem); line-height: 1.42; }
+@media (min-width: 720px) { .eth-note[data-justify] { text-align: justify; hyphens: auto; } }
+
+/* ---------- controls ---------- */
+:where(.eth) a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .28em; text-decoration-color: var(--eth-hair); transition: text-decoration-color .4s; }
+:where(.eth) a:hover { text-decoration-color: currentColor; }
+.eth :focus-visible { outline: 2px solid var(--eth-ink); outline-offset: 4px; border-radius: 2px; }
+
+.eth-link { display: inline-flex; align-items: center; min-height: 44px; }
+.eth .eth-link { text-decoration: none; }
+.eth .eth-link::before { content: "["; padding-right: .3em; transition: transform .5s var(--eth-drift); }
+.eth .eth-link::after { content: "]"; padding-left: .3em; transition: transform .5s var(--eth-drift); }
+@supports (content: "x" / "y") {
+  .eth .eth-link::before { content: "[" / ""; }
+  .eth .eth-link::after { content: "]" / ""; }
+}
+.eth .eth-link:hover::before { transform: translateX(-4px); }
+.eth .eth-link:hover::after { transform: translateX(4px); }
+
+.eth-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 52px; padding: 0 1.6em; border: 0; border-radius: 0;
+  background: var(--eth-ink); color: var(--eth-void);
+  font: 500 1rem/1 var(--eth-quiet-face); letter-spacing: -.02em; text-decoration: none; cursor: pointer;
+  position: relative; transition: background-color .5s var(--eth-drift), color .5s;
+}
+/* The hover is a second exposure: the button leaves a ghost behind it. */
+.eth-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--eth-hot);
+  opacity: 0; transition: transform .7s var(--eth-drift), opacity .5s;
+}
+.eth-btn:hover::before { opacity: .8; transform: translate(12px, 5px); }
+.eth-btn:active { background: var(--eth-hot); color: var(--eth-on-hot); }
+.eth-btn[data-kind="hot"] { background: var(--eth-hot); color: var(--eth-on-hot); }
+.eth-btn[data-kind="hot"]::before { background: var(--eth-light); }
+.eth-btn[data-kind="line"] { background: transparent; color: var(--eth-text); box-shadow: inset 0 0 0 1px var(--eth-hair); }
+.eth-btn[data-kind="line"]:hover { box-shadow: inset 0 0 0 1px var(--eth-text); }
+.eth-btn[data-kind="line"]::before { display: none; }
+.eth-btn:disabled { opacity: .5; cursor: not-allowed; }
+.eth-btn:disabled::before { display: none; }
+
+.eth-input { display: grid; gap: 2px; }
+.eth-input > span { font-size: var(--eth-size-micro); color: var(--eth-quiet); }
+.eth-input :is(input, select, textarea) {
+  width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--eth-text) 55%, transparent); border-radius: 0;
+  background: transparent; color: var(--eth-text); font: 400 max(16px, 1.25rem)/1.3 var(--eth-quiet-face); letter-spacing: -.025em;
+}
+.eth-input :is(input, select, textarea):focus-visible { outline: 0; border-color: var(--eth-ink); box-shadow: 0 1px 0 var(--eth-ink); }
+.eth-input option { background: var(--eth-void); color: var(--eth-text); }
+.eth-input ::placeholder { color: var(--eth-quiet); opacity: 1; }
+.eth-input [aria-invalid="true"] { border-color: var(--eth-hot); box-shadow: 0 1px 0 var(--eth-hot); }
+
+/* A single choice out of a few. The chosen one is sharp, the rest sit back. */
+.eth-pick { display: flex; flex-wrap: wrap; gap: 4px 12px; border: 0; padding: 0; margin: 0; }
+.eth-pick label { position: relative; display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; color: var(--eth-quiet); cursor: pointer; transition: color .4s; }
+.eth-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.eth-pick label:has(:checked) { color: var(--eth-ink); box-shadow: inset 0 -1px 0 var(--eth-ink); }
+.eth-pick label:has(:focus-visible) { outline: 2px solid var(--eth-ink); outline-offset: 4px; }
+
+/* ---------- still water: the solid ground that dense content sits on ---------- */
+.eth-ground { background: var(--eth-void); position: relative; padding: clamp(56px, 9vw, 136px) max(var(--eth-edge), env(safe-area-inset-right)) clamp(56px, 9vw, 136px) max(var(--eth-edge), env(safe-area-inset-left)); }
+.eth-ground[data-tone="deep"] { background: color-mix(in srgb, var(--eth-deep) 55%, var(--eth-void)); }
+.eth-ground[data-tone="hot"] { background: var(--eth-hot); color: var(--eth-on-hot); --eth-text: var(--eth-on-hot); --eth-ink: var(--eth-on-hot); --eth-quiet: var(--eth-on-hot); }
+/* Let the picture above drain into the ground instead of ending on a hard line. */
+.eth-poster[data-drain]::after { content: ""; position: absolute; inset: auto 0 0; height: 30%; z-index: -1; background: linear-gradient(to top, var(--eth-void), transparent); pointer-events: none; }
+
+.eth-rows > * { border-top: 1px solid var(--eth-hair); padding-block: 18px; }
+.eth-rows > :last-child { border-bottom: 1px solid var(--eth-hair); }
+
+/* Sheets and dialogs. The scene behind them goes still (see Ethereal.still). */
+dialog.eth-sheet {
+  width: min(560px, 100%); max-width: none; max-height: min(88dvh, 760px); margin: auto auto 0; padding: clamp(22px, 4vw, 36px);
+  /* 99%, not opaque: over a fully opaque sheet Chromium can cull the wrong end of a WebGL canvas. */
+  border: 0; background: color-mix(in srgb, color-mix(in srgb, var(--eth-deep) 34%, var(--eth-void)) 99%, transparent); color: var(--eth-text); overflow: auto;
+}
+@media (min-width: 720px) { dialog.eth-sheet { margin: auto; } }
+dialog.eth-sheet::backdrop { background: color-mix(in srgb, var(--eth-void) 62%, transparent); }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Words develop, like a print. Content is in the page and readable without this. */
+  .eth-develop { animation: eth-develop 1.5s var(--eth-drift) backwards; animation-delay: calc(var(--i, 0) * 110ms); }
+  @keyframes eth-develop { from { opacity: 0; filter: blur(14px); transform: translateX(-.18em) skewX(-5deg); } }
+  dialog.eth-sheet[open] { animation: eth-rise .7s var(--eth-drift); }
+  @keyframes eth-rise { from { opacity: 0; transform: translateY(28px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eth *, .eth *::before, .eth *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* ---------- people who asked for more contrast ---------- */
+@media (prefers-contrast: more) {
+  :root, [data-mood], [data-tone] { --eth-hair: var(--eth-text); }
+  .eth { --eth-quiet: var(--eth-text); }
+  .eth-scene { opacity: .4; }
+}
+@media (forced-colors: active) {
+  .eth-scene, .eth-shade { display: none; }
+  .eth-btn { border: 1px solid ButtonText; }
+}

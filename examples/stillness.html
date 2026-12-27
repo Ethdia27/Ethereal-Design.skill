@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" data-mood="stillness">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stillness timer</title>
+<meta name="description" content="A demo app: a timer for being still in a crowded place, built with the ethereal-design skill.">
+<meta name="theme-color" content="#16384a">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Libre+Caslon+Display&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="../skills/ethereal-design/assets/ethereal.css">
+<style>
+  main { height: 100svh; min-height: 620px; }
+  h1 { --eth-size-loud: clamp(2.6rem, .6rem + 10.6vw, 9.5rem); white-space: nowrap; }
+  h1 .eth-swash { margin-right: .06em; }
+  .deck { display: grid; gap: 14px; max-width: 520px; transition: opacity .9s var(--eth-drift), filter .9s var(--eth-drift); }
+  .deck .eth-btn { margin-top: 6px; }
+  .count { font-size: clamp(5.5rem, 2rem + 17vw, 15rem); line-height: .8; }
+  .stage { align-self: end; display: grid; }
+  .stage > * { grid-area: 1 / 1; align-self: end; }
+  .run { display: grid; gap: 22px; justify-items: start; transition: opacity 1.2s var(--eth-drift), filter 1.2s var(--eth-drift); }
+  /* What you are not using goes out of focus, then away. */
+  [data-state="idle"] .run, [data-state="running"] .deck, [data-state="done"] .deck { opacity: 0; filter: blur(18px); visibility: hidden; transition: opacity .7s, filter .7s, visibility 0s .7s; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 150px; margin: 26px 0 10px; }
+  .days div { display: grid; gap: 6px; justify-items: center; align-content: end; height: 100%; }
+  .days i { width: 100%; height: calc(var(--v) * 1px); min-height: 1px; background: var(--eth-light); }
+  .days div:last-child i { background: var(--eth-hot); }
+  @media (min-width: 860px) { .deck { max-width: 460px; } }
+</style>
+</head>
+<body class="eth">
+<main class="eth-poster" id="app" data-state="idle">
+  <div class="eth-scene" id="scene" data-ethereal="crowd" data-focus="0.7 0.5" data-focus-narrow="0.52 0.44" data-scale="0.92" aria-hidden="true"></div>
+  <div class="eth-shade" data-from="bottom"></div>
+  <div class="eth-shade" data-from="left"></div>
+  <div class="eth-shade" data-from="top"></div>
+  <header class="eth-pins eth-micro">
+    <p style="line-height:44px">For crowded places</p>
+    <button class="eth-link" id="days-open" type="button" style="background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer">your days</button>
+  </header>
+  <span></span>
+  <div class="stage">
+    <form class="deck" id="deck">
+      <h1 class="eth-loud" aria-label="Stillness"><span aria-hidden="true"><b class="eth-swash">S</b>tillness</span></h1>
+      <p class="eth-lead">Stand where you are. Let them go around you.</p>
+      <fieldset class="eth-pick" aria-label="How long">
+        <label><input type="radio" name="min" value="1">1 minute</label>
+        <label><input type="radio" name="min" value="3" checked>3</label>
+        <label><input type="radio" name="min" value="10">10</label>
+        <label><input type="radio" name="min" value="20">20</label>
+      </fieldset>
+      <button class="eth-btn">Begin</button>
+    </form>
+    <div class="run">
+      <p class="eth-lead" id="line" aria-live="polite"></p>
+      <p class="eth-numeral count" id="count" role="timer">3:00</p>
+      <button class="eth-btn" data-kind="line" id="stop" type="button">Step back in</button>
+    </div>
+  </div>
+</main>
+
+<dialog class="eth-sheet" id="days" aria-labelledby="days-t">
+  <h2 class="eth-title" id="days-t">Your days</h2>
+  <div id="days-body"></div>
+  <form method="dialog"><button class="eth-btn" data-kind="line" style="margin-top:18px">Close</button></form>
+</dialog>
+
+<script src="../skills/ethereal-design/assets/ethereal.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const app = $('app'), scene = $('scene').ethereal;
+  const KEY = 'stillness-days';
+  const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const keep = s => { const all = load(), k = dayKey(new Date()); all[k] = (all[k] || 0) + s; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch {} };
+  const clock = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  let begun = 0, total = 0, tick = 0;
+
+  function paint() {
+    const gone = Math.min(total, Math.floor((Date.now() - begun) / 1000));
+    $('count').textContent = clock(total - gone);
+    // The street slows with you: this is the progress bar.
+    scene.still(.25 + .75 * gone / total);
+    if (gone >= total) finish(true);
+  }
+  function finish(whole) {
+    clearInterval(tick);
+    const gone = Math.min(total, Math.floor((Date.now() - begun) / 1000));
+    if (gone) keep(gone);
+    if (whole) {
+      app.dataset.state = 'done';
+      $('line').textContent = 'That was all of it.';
+      $('stop').textContent = 'Step back in';
+    } else { app.dataset.state = 'idle'; scene.still(0); }
+  }
+  $('deck').onsubmit = e => {
+    e.preventDefault();
+    total = 60 * new FormData(e.target).get('min');
+    begun = Date.now();
+    app.dataset.state = 'running';
+    $('line').textContent = 'Nothing is asked of you.';
+    paint();
+    tick = setInterval(paint, 250);
+    setTimeout(() => $('stop').focus({ preventScroll: true }), 50);
+  };
+  $('stop').onclick = () => { if (app.dataset.state === 'done') { app.dataset.state = 'idle'; scene.still(0); } else finish(false); };
+
+  $('days-open').onclick = () => {
+    const all = load(), week = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return [d, Math.round((all[dayKey(d)] || 0) / 60 * 10) / 10]; });
+    const sum = week.reduce((a, w) => a + w[1], 0), top = Math.max(...week.map(w => w[1]), 1);
+    $('days-body').innerHTML = sum
+      ? `<div class="days">${week.map(([d, m]) => `<div><span class="eth-micro">${m || ''}</span><i style="--v:${m / top * 100}"></i><span class="eth-micro eth-quiet">${d.toLocaleDateString(undefined, { weekday: 'narrow' })}</span></div>`).join('')}</div><p>${Math.round(sum * 10) / 10} ${sum === 1 ? 'minute' : 'minutes'} this week</p>`
+      : '<p class="eth-lead" style="margin-top:18px">No minutes yet. The first one you stand through will show up here.</p>';
+    $('days').showModal();
+  };
+}
+</script>
+</body>
+</html>

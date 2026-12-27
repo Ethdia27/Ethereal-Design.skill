@@ -1,0 +1,10 @@
+{
+  "name": "ethereal",
+  "description": "Ethereal, long-exposure interface design: motion-blurred atmosphere, one hue with one hot accent, huge type against tiny pinned text.",
+  "version": "1.0.0",
+  "author": { "name": "Ethdia27", "url": "https://github.com/Ethdia27" },
+  "homepage": "https://github.com/Ethdia27/Ethereal.skill",
+  "repository": "https://github.com/Ethdia27/Ethereal.skill",
+  "license": "MIT",
+  "keywords": ["design", "frontend", "css", "webgl", "cinematic", "typography"]
+}
